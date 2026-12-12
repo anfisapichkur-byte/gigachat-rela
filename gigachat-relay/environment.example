@@ -1,0 +1,5 @@
+# Copy to .env for Docker Compose; on Render set these in Environment.
+# Enter the GigaChat Authorization Key without the Basic prefix.
+GIGACHAT_AUTH_KEY=
+# Generate a random value with at least 32 characters.
+RELAY_SECRET=

@@ -1,0 +1,19 @@
+services:
+  gigachat-relay:
+    build: .
+    init: true
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      PORT: 8080
+      GIGACHAT_AUTH_KEY: ${GIGACHAT_AUTH_KEY:?GIGACHAT_AUTH_KEY is required}
+      RELAY_SECRET: ${RELAY_SECRET:?RELAY_SECRET is required}
+      NODE_EXTRA_CA_CERTS: /certs/russian_trusted_root_ca_pem.crt
+    volumes:
+      - ./certs/russian_trusted_root_ca_pem.crt:/certs/russian_trusted_root_ca_pem.crt:ro
+    ports:
+      - 127.0.0.1:8080:8080
