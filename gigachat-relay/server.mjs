@@ -1,4 +1,4 @@
-import { timingSafeEqual } from 'node:crypto'
+import { timingSafeEqual, randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
 
 const PORT = Number(process.env.PORT || 8080)
@@ -90,7 +90,7 @@ async function getAccessToken() {
         Accept: 'application/json',
         Authorization: `Basic ${authKey}`,
         'Content-Type': 'application/x-www-form-urlencoded',
-        RqUID: crypto.randomUUID(),
+        RqUID: randomUUID(),
       },
       body: new URLSearchParams({ scope: 'GIGACHAT_API_PERS' }),
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
